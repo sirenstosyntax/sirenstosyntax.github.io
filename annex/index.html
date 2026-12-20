@@ -33,6 +33,7 @@
   <div class="wrap nav">
     <a class="brand" href="/"><img class="brand-mark" src="/brand-emblem.png" width="44" height="44" alt="">Sirens to Syntax</a>
     <ul class="nav-links">
+      <li><a href="/kit/" data-kit-link="nav">AI Policy Kit</a></li>
       <li><a href="/#services">Services</a></li>
       <li><a href="/#expect">What to expect</a></li>
       <li><a href="/#about">About</a></li>
@@ -52,6 +53,7 @@
       <div class="btn-row">
         <a class="btn btn-primary" id="annex-download" href="/annex/Fire-EMS-AI-Use-Annex-Template.pdf" download>Download the PDF</a>
       </div>
+      <p class="hero-note" id="annex-next">No city or county AI policy to add this to? The <a href="/kit/" data-kit-link="annex-hero">AI Policy Kit</a> gives small departments a complete, stand-alone policy for $295.</p>
     </div>
   </div>
 
@@ -72,14 +74,23 @@
     </div>
   </section>
 
-  <section class="band" id="kit">
-    <div class="wrap split">
-      <h2>No city or county AI policy?</h2>
-      <div>
-        <p>The <strong>Fire &amp; EMS AI Policy Kit</strong> gives a small department a complete, stand-alone AI use policy, plus the worksheet, 30-day adoption plan, officer briefing, and member training to put it in place. $295.</p>
-        <div class="btn-row">
-          <a class="btn btn-outline" href="/kit/">See the kit</a>
-        </div>
+  <section class="kit-band" id="kit" aria-label="AI Policy Kit for small departments">
+    <div class="wrap kit-band-inner">
+      <div class="kit-band-copy">
+        <p class="kit-band-kicker">For fire and EMS departments under 50 members</p>
+        <h2>No city or county AI policy to attach this to?</h2>
+        <p class="kit-band-lede">The annex adds fire and EMS rules to a policy your jurisdiction already has. If yours doesn't have one, the AI Policy Kit gives you a complete policy of your own, and everything you need to adopt it and train on it in 30 days.</p>
+        <ul class="kit-band-list">
+          <li>A stand-alone AI use policy you can edit and adopt</li>
+          <li>The 12 decisions behind it, with recommended answers</li>
+          <li>A 30-day plan with a sample board memo and motion</li>
+          <li>An officer briefing, member training, and sign-off forms</li>
+        </ul>
+      </div>
+      <div class="kit-band-offer">
+        <p class="kit-band-price">$295</p>
+        <p class="kit-band-terms">Instant download. 14-day refund.</p>
+        <a class="btn btn-primary" href="/kit/" data-kit-link="annex-band">See what's in the kit</a>
       </div>
     </div>
   </section>
@@ -113,7 +124,16 @@
 <script>
   document.getElementById('annex-download').addEventListener('click', function () {{
     if (window.posthog) {{ posthog.capture('annex_download'); }}
+    var n = document.getElementById('annex-next');
+    if (n) {{ n.classList.add('hero-note--after'); n.innerHTML = 'Your download is starting. No city or county AI policy to add it to? The <a href="/kit/" data-kit-link="annex-after-download">AI Policy Kit</a> gives small departments a complete, stand-alone policy for $295.'; }}
   }});
+</script>
+<script>
+  document.querySelectorAll('[data-kit-link]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.posthog) { posthog.capture('kit_link_click', { location: a.getAttribute('data-kit-link') }); }
+    });
+  });
 </script>
 </body>
 </html>

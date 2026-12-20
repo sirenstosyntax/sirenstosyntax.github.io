@@ -36,6 +36,7 @@
   <div class="wrap nav">
     <a class="brand" href="#top"><img class="brand-mark" src="/brand-emblem.png" width="44" height="44" alt="">Sirens to Syntax</a>
     <ul class="nav-links">
+      <li><a href="/kit/" data-kit-link="nav">AI Policy Kit</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#expect">What to expect</a></li>
       <li><a href="#about">About</a></li>
@@ -71,6 +72,27 @@
     </div>
   </div>
 
+  <section class="kit-band" id="policy-kit" aria-label="AI Policy Kit for small departments">
+    <div class="wrap kit-band-inner">
+      <div class="kit-band-copy">
+        <p class="kit-band-kicker">For fire and EMS departments under 50 members</p>
+        <h2>No AI policy yet? Put one in place in 30 days, on your own.</h2>
+        <p class="kit-band-lede">The Fire &amp; EMS AI Policy Kit is built for chiefs of small, volunteer, and combination departments who need rules for AI but don't have the budget or the staff to write them from scratch.</p>
+        <ul class="kit-band-list">
+          <li>A stand-alone AI use policy you can edit and adopt</li>
+          <li>The 12 decisions behind it, with recommended answers</li>
+          <li>A 30-day plan with a sample board memo and motion</li>
+          <li>An officer briefing, member training, and sign-off forms</li>
+        </ul>
+      </div>
+      <div class="kit-band-offer">
+        <p class="kit-band-price">$295</p>
+        <p class="kit-band-terms">Instant download. Word, Excel, and PowerPoint files. 14-day refund.</p>
+        <a class="btn btn-primary" href="/kit/" data-kit-link="home-band">See what's in the kit</a>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="problem">
     <div class="wrap split">
       <h2>Your people are already using AI.</h2>
@@ -101,6 +123,7 @@
           <li>
             <h3>Policy and governance</h3>
             <p>I help you build an AI policy that fits your department instead of a template pulled from the internet. It covers which tools are approved, what information stays out of them, who reviews AI-assisted work, and how the policy gets updated as the tools change.</p>
+            <p>Small department that would rather do it yourselves? The <a href="/kit/" data-kit-link="home-services">AI Policy Kit</a> gives you the policy, the plan, and the training for $295.</p>
           </li>
           <li>
             <h3>Practical adoption</h3>
@@ -212,6 +235,13 @@
 <script>
   document.getElementById('annex-home-cta').addEventListener('click', function () {
     if (window.posthog) { posthog.capture('annex_homepage_click'); }
+  });
+</script>
+<script>
+  document.querySelectorAll('[data-kit-link]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.posthog) { posthog.capture('kit_link_click', { location: a.getAttribute('data-kit-link') }); }
+    });
   });
 </script>
 </body>
