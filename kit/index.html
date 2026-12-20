@@ -33,6 +33,7 @@
   <div class="wrap nav">
     <a class="brand" href="/"><img class="brand-mark" src="/brand-emblem.png" width="44" height="44" alt="">Sirens to Syntax</a>
     <ul class="nav-links">
+      <li><a href="/kit/" data-kit-link="nav">AI Policy Kit</a></li>
       <li><a href="/#services">Services</a></li>
       <li><a href="/#expect">What to expect</a></li>
       <li><a href="/#about">About</a></li>
@@ -46,9 +47,10 @@
 
   <div class="hero hero--page">
     <div class="wrap">
-      <p class="hero-kicker">For departments under 50 members</p>
+      <p class="hero-kicker">For fire and EMS departments under 50 members, volunteer and combination included</p>
       <h1>Fire &amp; EMS AI Policy Kit</h1>
-      <p class="hero-lede">Your members are already using AI. This kit gives a small department a complete AI use policy and everything it needs to adopt it and train on it in 30 days, without hiring anyone.</p>
+      <p class="hero-lede">Your members are already using AI. If your department has no policy for it, this kit gives you one: a complete AI use policy and everything you need to adopt it and train on it in 30 days, without hiring anyone.</p>
+      <p class="hero-cred">Written by a working fire captain with more than 20 years in emergency services and a master's degree in artificial intelligence.</p>
       <div class="btn-row">
         <a class="btn btn-primary kit-buy" data-tier="kit" href="https://buy.stripe.com/9B69AMaFR5Yo5K561i0Jq00">Buy the kit, $295</a>
         <a class="btn btn-quiet kit-buy" data-tier="kit-with-call" href="https://buy.stripe.com/7sYbIUeW72Mc3BXexO0Jq01">Kit with a 45-minute call, $495</a>
@@ -75,14 +77,14 @@
     </div>
   </section>
 
-  <section class="band" id="which">
+  <section class="band band--mist" id="which">
     <div class="wrap split">
-      <h2>Which one fits?</h2>
+      <h2>Is it right for your department?</h2>
       <div>
         <ul class="ruled">
-          <li><strong><a href="/annex/">Free AI Use Annex.</a></strong> An add-on for departments whose city or county already has an AI policy.</li>
-          <li><strong>The kit, $295.</strong> Your department does it yourselves, with a complete policy and everything to adopt and train on it. Add a 45-minute call with Grant for $495.</li>
-          <li><strong>The Quick Start.</strong> For larger departments, or if you want the policy fitted to your city's IT rules and your officers briefed in person. If you buy the Quick Start within 90 days of buying the kit, the kit price comes off.</li>
+          <li><strong>It's built for you if</strong> you lead a fire, rescue, or EMS department of under 50 members, paid, volunteer, or combination, you don't have an AI policy yet, and you'd rather put one in place yourselves than hire someone.</li>
+          <li><strong>Your city or county already has an AI policy?</strong> Start with the <a href="/annex/">free AI Use Annex</a>, which adds fire and EMS rules to it.</li>
+          <li><strong>Larger department, or want it done for you?</strong> The Quick Start fits the policy to your city's IT rules and briefs your officers in person. If you buy the Quick Start within 90 days of buying the kit, the kit price comes off.</li>
         </ul>
       </div>
     </div>
@@ -133,6 +135,13 @@
   document.querySelectorAll('.kit-buy').forEach(function (a) {
     a.addEventListener('click', function () {
       if (window.posthog) { posthog.capture('kit_checkout_click', { tier: a.getAttribute('data-tier') }); }
+    });
+  });
+</script>
+<script>
+  document.querySelectorAll('[data-kit-link]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.posthog) { posthog.capture('kit_link_click', { location: a.getAttribute('data-kit-link') }); }
     });
   });
 </script>
