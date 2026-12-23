@@ -43,19 +43,49 @@
   </div>
 </header>
 
+<a class="session-bar" href="/session/" data-session-link="annex-bar"><span class="wrap"><strong>Free live session, Tuesday, February 9:</strong> Can We Use AI for That? <span class="session-bar-go">Save a seat</span></span></a>
+
 <main id="top">
 
   <div class="hero hero--page">
     <div class="wrap">
       <p class="hero-kicker">Free template</p>
       <h1>Fire &amp; EMS AI Use Annex</h1>
-      <p class="hero-lede">A ready-to-edit annex that adds fire, rescue, and EMS rules to your city or county AI policy. Seven pages, free, no sign-up.</p>
+      <p class="hero-lede">A ready-to-edit annex that adds fire, rescue, and EMS rules to your city or county AI policy. Seven pages, free, no sign-up needed.</p>
       <div class="btn-row">
         <a class="btn btn-primary" id="annex-download" href="/annex/Fire-EMS-AI-Use-Annex-Template.pdf" download>Download the PDF</a>
       </div>
       <p class="hero-note" id="annex-next">No city or county AI policy to add this to? The <a href="/kit/" data-kit-link="annex-hero">AI Policy Kit</a> gives small departments a complete, stand-alone policy for $295.</p>
     </div>
   </div>
+
+  <section class="signup-band" id="updates" aria-labelledby="updates-title">
+    <div class="wrap signup-inner">
+      <div class="signup-copy">
+        <h2 id="updates-title">Want to know when the annex changes?</h2>
+        <p>AI rules and tools keep moving, so I keep updating this template. Leave your email and I'll tell you when there's a new version or a free live session. You can download the annex either way.</p>
+      </div>
+      <div class="signup-form-wrap">
+        <form class="signup-form" id="annex-updates-form" action="https://app.kit.com/forms/10375390/subscriptions" method="post" data-event="annex_updates_signup" data-done="annex-updates-done">
+          <div class="field">
+            <label for="au-first">First name <span class="opt">(optional)</span></label>
+            <input id="au-first" name="fields[first_name]" type="text" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="au-email">Email</label>
+            <input id="au-email" name="email_address" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Email me updates</button>
+          <p class="form-error" role="alert" hidden></p>
+          <p class="form-fine">Two emails a month at most. Unsubscribe any time. <a href="/privacy.html">Privacy policy</a>.</p>
+        </form>
+        <div class="form-done" id="annex-updates-done" tabindex="-1" hidden>
+          <h3>Check your inbox.</h3>
+          <p>I sent you a short email with one button. Press it and you're on the list. If you don't press it, you won't hear from me.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="band" id="inside">
     <div class="wrap split">
@@ -122,12 +152,13 @@
   </div>
 </footer>
 <script>
-  document.getElementById('annex-download').addEventListener('click', function () {{
-    if (window.posthog) {{ posthog.capture('annex_download'); }}
+  document.getElementById('annex-download').addEventListener('click', function () {
+    if (window.posthog) { posthog.capture('annex_download'); }
     var n = document.getElementById('annex-next');
-    if (n) {{ n.classList.add('hero-note--after'); n.innerHTML = 'Your download is starting. No city or county AI policy to add it to? The <a href="/kit/" data-kit-link="annex-after-download">AI Policy Kit</a> gives small departments a complete, stand-alone policy for $295.'; }}
-  }});
+    if (n) { n.classList.add('hero-note--after'); n.innerHTML = 'Your download is starting. I update the annex as the rules change, so <a href="#updates">leave your email</a> if you want the next version. No city or county AI policy to add it to? The <a href="/kit/" data-kit-link="annex-after-download">AI Policy Kit</a> gives small departments a complete, stand-alone policy for $295.'; }
+  });
 </script>
+<script src="/signup.js"></script>
 <script>
   document.querySelectorAll('[data-kit-link]').forEach(function (a) {
     a.addEventListener('click', function () {

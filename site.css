@@ -218,3 +218,47 @@ h3{font-size:1.14rem;font-weight:700;line-height:1.3;letter-spacing:-.005em}
 .hero-note{max-width:58ch;margin-top:1.4rem;font-size:.98rem;color:var(--on-navy-soft)}
 .hero-note a{color:var(--white);font-weight:600}
 .hero-note--after{color:var(--white);border-left:3px solid var(--red);padding-left:.8rem}
+
+/* ---------- email sign-up and live session ---------- */
+[hidden]{display:none!important}
+.session-bar{display:block;background:var(--mist);border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:.97rem;padding:.7rem 0}
+.session-bar .wrap{display:block}
+.session-bar-go{color:var(--red-text);font-weight:700;text-decoration:underline;white-space:nowrap;margin-left:.35rem}
+.signup-band{background:var(--mist);border-bottom:1px solid var(--rule);padding:3.2rem 0}
+.signup-inner{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2rem 4rem;align-items:start}
+.signup-copy h2{font-size:clamp(1.5rem,2.6vw,2rem);max-width:20ch}
+.signup-copy p{color:var(--slate);margin-top:.9rem;max-width:54ch}
+.signup-form .field{margin-bottom:1rem}
+.signup-form label{display:block;font-weight:600;font-size:.97rem;margin-bottom:.3rem;color:var(--ink)}
+.signup-form .opt{font-weight:400;color:var(--slate)}
+.signup-form input[type=text],.signup-form input[type=email],.signup-form textarea{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--white);
+  border:1px solid #7b8698;border-radius:2px;padding:.7rem .8rem;min-height:48px;
+}
+.signup-form textarea{resize:vertical;line-height:1.5}
+.signup-form input:focus-visible,.signup-form textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.signup-form .btn{width:100%;font-family:inherit;cursor:pointer;min-height:50px}
+.signup-form .btn[disabled]{opacity:.7;cursor:default}
+.signup-form .check{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;color:var(--slate);line-height:1.45;margin:.2rem 0 1.2rem}
+.signup-form .check input{flex:none;width:22px;height:22px;margin-top:.1rem;accent-color:var(--red)}
+.field-help,.form-fine{font-size:.9rem;line-height:1.5;color:var(--slate)}
+.field-help{margin-top:.35rem}
+.form-fine{margin-top:.9rem}
+.form-error{color:var(--red-text);font-weight:600;margin-top:.8rem;font-size:.97rem}
+.form-done{border-left:4px solid var(--red);padding-left:1.2rem}
+.form-done:focus{outline:none}
+.form-done p{color:var(--slate);margin-top:.6rem}
+.hero--session h1{max-width:12ch}
+.session-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem 4rem;align-items:start}
+.signup-card{background:var(--white);color:var(--ink);padding:1.8rem}
+.signup-card h2{font-size:1.5rem;margin-bottom:1.1rem;max-width:none}
+.when{margin-top:2rem;border-top:1px solid var(--navy-line)}
+.when div{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--navy-line)}
+.when dt{color:var(--on-navy-soft)}
+.when dd{color:var(--white);font-weight:600}
+.host{display:flex;gap:1.6rem;align-items:flex-start}
+.host img{display:block;flex:none;width:140px;height:auto}
+.host-more{color:var(--slate);margin-top:.9rem}
+.split .session-again{margin-top:2.2rem}
+@media (max-width:860px){.signup-inner,.session-hero{grid-template-columns:1fr}}
+@media (max-width:520px){.host{flex-direction:column}.signup-card{padding:1.3rem}}
