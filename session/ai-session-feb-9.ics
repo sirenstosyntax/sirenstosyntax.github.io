@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sirens to Syntax//Live session//EN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ai-session-2027-02-09@sirenstosyntax.com
+DTSTAMP:20261223T160000Z
+DTSTART:20270209T190000Z
+DTEND:20270209T194500Z
+SUMMARY:Can We Use AI for That? Live session
+LOCATION:Google Meet
+DESCRIPTION:The join link is in your confirmation email from grant@sirenstosyntax.com.
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Live session starts in 15 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
