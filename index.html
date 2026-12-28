@@ -41,7 +41,7 @@
       <li><a href="#expect">What to expect</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="/tools.html">Tools</a></li>
-      <li><a class="nav-cta" href="mailto:grant@sirenstosyntax.com?subject=AI%20advisory%20inquiry">Contact</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
     </ul>
   </div>
 </header>
@@ -66,7 +66,7 @@
       <p class="hero-lede">Sirens to Syntax helps fire and EMS agencies put AI to work safely and practically, so their people spend less time on paperwork and more time on training, their crews, and the communities they serve.</p>
       <p class="hero-cred">Independent advice from a working fire captain with a master's degree in artificial intelligence.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="mailto:grant@sirenstosyntax.com?subject=AI%20advisory%20inquiry">Start a conversation</a>
+        <a class="btn btn-primary" href="#contact">Start a conversation</a>
         <a class="btn btn-quiet" href="#services">See how I can help</a>
       </div>
     </div>
@@ -206,13 +206,47 @@
   </section>
 
   <section class="band band--navy contact" id="contact">
-    <div class="wrap">
-      <h2>Start with a conversation.</h2>
-      <p>Tell me what your department is dealing with: staff already using AI, a vendor pitching an AI feature, or a council asking questions. <strong>It costs nothing to ask, and you pay nothing until you've committed to a service.</strong></p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="mailto:grant@sirenstosyntax.com?subject=AI%20advisory%20inquiry">Email Grant</a>
-        <a class="contact-email" href="mailto:grant@sirenstosyntax.com?subject=AI%20advisory%20inquiry">grant@sirenstosyntax.com</a>
-        <a class="contact-email" href="https://www.linkedin.com/in/grantcollings1980/">Connect on LinkedIn</a>
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Start with a conversation.</h2>
+        <p>Tell me what your department is dealing with: staff already using AI, a vendor pitching an AI feature, or a council asking questions. <strong>It costs nothing to ask, and you pay nothing until you've committed to a service.</strong></p>
+      </div>
+      <!-- Messages go to Netlify, which stores them and emails them to Grant. "bot-field" is a trap for spam robots; people never see it. -->
+      <div>
+        <div class="signup-card ph-no-capture">
+          <form class="signup-form" id="contact-form" name="contact" action="https://CONTACT-ENDPOINT.netlify.app/sent" method="post">
+            <h3>Send me a message</h3>
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="subject" value="New message from your website">
+            <p class="bot-field" aria-hidden="true"><label>Leave this empty <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>
+            <div class="field">
+              <label for="co-name">Your name</label>
+              <input id="co-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="co-email">Email</label>
+              <input id="co-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            </div>
+            <div class="field">
+              <label for="co-dept">Department or agency <span class="opt">(optional)</span></label>
+              <input id="co-dept" name="department" type="text" autocomplete="organization" maxlength="150">
+            </div>
+            <div class="field">
+              <label for="co-message">What can I help with?</label>
+              <textarea id="co-message" name="message" rows="5" maxlength="4000" aria-describedby="co-message-help" required></textarea>
+              <p class="field-help" id="co-message-help">A sentence or two is plenty. Please leave out patient, incident and personnel details.</p>
+            </div>
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="form-error" role="alert" hidden></p>
+            <p class="form-fine">I'll use this to reply to you. It won't add you to an email list. <a href="/privacy.html">Privacy policy</a>.</p>
+          </form>
+          <div class="form-done" id="contact-done" tabindex="-1" hidden>
+            <h3>Thanks. Your message was sent.</h3>
+            <p>I'll reply by email to <strong id="contact-done-email"></strong>.</p>
+            <p>Is that address wrong? Write to me at grant@sirenstosyntax.com.</p>
+          </div>
+        </div>
+        <p class="contact-other">Rather use your own email? Write to <a class="contact-email" href="mailto:grant@sirenstosyntax.com?subject=AI%20advisory%20inquiry">grant@sirenstosyntax.com</a>, or <a class="contact-email" href="https://www.linkedin.com/in/grantcollings1980/">connect on LinkedIn</a>.</p>
       </div>
     </div>
   </section>
@@ -224,7 +258,7 @@
     <p>Sirens to Syntax LLC. AI advisory and software for the fire service. Not affiliated with any fire department.</p>
     <ul class="foot-links">
       <li><a href="/tools.html">Tools</a></li>
-      <li><a href="mailto:grant@sirenstosyntax.com">Contact</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li><a href="https://www.linkedin.com/in/grantcollings1980/">LinkedIn</a></li>
       <li><a href="/privacy.html">Privacy Policy</a></li>
       <li><a href="/terms.html">Terms</a></li>
@@ -244,5 +278,6 @@
     });
   });
 </script>
+<script src="/contact.js"></script>
 </body>
 </html>

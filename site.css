@@ -175,6 +175,19 @@ h3{font-size:1.14rem;font-weight:700;line-height:1.3;letter-spacing:-.005em}
 .contact p strong{color:var(--white);font-weight:600}
 .contact .btn-row{margin-top:2.2rem;align-items:center;gap:1.4rem}
 .contact .contact-email{color:var(--on-navy);font-weight:600}
+#contact{scroll-margin-top:66px}
+#contact-done{scroll-margin-top:100px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem 4rem;align-items:start}
+.contact .signup-card h3{font-size:1.5rem;line-height:1.2;margin-bottom:1.1rem}
+.contact .signup-card p{max-width:none}
+.contact .signup-card .field-help{font-size:.9rem;margin-top:.35rem;color:var(--slate)}
+.contact .signup-card .form-fine{font-size:.9rem;margin-top:.9rem;color:var(--slate)}
+.contact .signup-card .form-error{font-size:.97rem;margin-top:.8rem;color:var(--red-text)}
+.contact .signup-card .form-done p{font-size:1rem;margin-top:.7rem;color:var(--slate)}
+.contact .signup-card .form-done strong{color:var(--ink);overflow-wrap:anywhere}
+.contact .signup-card .bot-field{position:absolute;left:-9999px;margin:0}
+.contact .contact-other{font-size:1rem;margin-top:1.2rem}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr;row-gap:1.8rem}}
 
 /* tools page */
 .product-head{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.3rem}
